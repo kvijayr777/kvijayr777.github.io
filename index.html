@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijay Raghavan – Career Infographic</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0e1520;
+    --card: #111827;
+    --border: #1e2d45;
+    --accent: #00c6ff;
+    --accent2: #7b61ff;
+    --accent3: #00e5a0;
+    --gold: #f0b429;
+    --text: #e8f0fe;
+    --muted: #6b82a0;
+    --red: #ff5f7e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    width: 1100px;
+    margin: 0 auto;
+    padding: 40px 30px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 20px;
+    padding: 48px 48px 36px;
+    background: linear-gradient(135deg, #0b1626 0%, #0d1f3c 60%, #0b1626 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,198,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(123,97,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,198,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,198,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 76px;
+    letter-spacing: 4px;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff 30%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid;
+  }
+  .badge-blue  { border-color: var(--accent);  color: var(--accent);  background: rgba(0,198,255,0.07); }
+  .badge-purple{ border-color: var(--accent2); color: var(--accent2); background: rgba(123,97,255,0.07); }
+  .badge-green { border-color: var(--accent3); color: var(--accent3); background: rgba(0,229,160,0.07); }
+  .badge-gold  { border-color: var(--gold);    color: var(--gold);    background: rgba(240,180,41,0.07); }
+
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 1;
+  }
+  .stat-box {
+    text-align: right;
+  }
+  .stat-box .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stat-box .label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .contact-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .contact-item span { color: var(--accent3); font-size: 14px; }
+
+  /* ── GRID LAYOUT ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .full-width { grid-column: 1 / -1; }
+  .two-thirds  { grid-column: span 2; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .card-title .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: -18px; top: 5px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 6px var(--accent);
+  }
+  .tl-item:nth-child(2) .tl-dot { background: var(--accent2); box-shadow: 0 0 6px var(--accent2); }
+  .tl-item:nth-child(3) .tl-dot { background: var(--accent3); box-shadow: 0 0 6px var(--accent3); }
+  .tl-item:nth-child(4) .tl-dot { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+  .tl-item:nth-child(5) .tl-dot { background: var(--red); box-shadow: 0 0 6px var(--red); }
+
+  .tl-company {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .tl-role {
+    font-size: 11px;
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    margin-top: 2px;
+  }
+  .tl-period {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-family: 'Space Mono', monospace;
+  }
+  .tl-years {
+    display: inline-block;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 8px;
+    background: rgba(0,198,255,0.1);
+    border: 1px solid rgba(0,198,255,0.2);
+    color: var(--accent);
+    margin-top: 3px;
+  }
+
+  /* ── SKILL BARS ── */
+  .skill-list { display: flex; flex-direction: column; gap: 10px; }
+  .skill-row { }
+  .skill-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .skill-name { font-size: 12px; color: var(--text); }
+  .skill-pct  { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); }
+  .bar-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    position: relative;
+    animation: grow 1.4s ease forwards;
+    transform-origin: left;
+  }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .bar-fill.b1 { background: linear-gradient(90deg, var(--accent), #70e0ff); }
+  .bar-fill.b2 { background: linear-gradient(90deg, var(--accent2), #b09bff); }
+  .bar-fill.b3 { background: linear-gradient(90deg, var(--accent3), #7cffd8); }
+  .bar-fill.b4 { background: linear-gradient(90deg, var(--gold), #ffdf82); }
+  .bar-fill.b5 { background: linear-gradient(90deg, var(--red), #ff9db0); }
+
+  /* ── TECH PILLS ── */
+  .tech-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tech-pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .tech-pill.hot { border-color: rgba(0,198,255,0.3); color: var(--accent); background: rgba(0,198,255,0.06); }
+  .tech-pill.warm { border-color: rgba(123,97,255,0.3); color: var(--accent2); background: rgba(123,97,255,0.06); }
+  .tech-pill.fresh{ border-color: rgba(0,229,160,0.3); color: var(--accent3); background: rgba(0,229,160,0.06); }
+
+  /* ── IMPACT METRICS ── */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .metric-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .metric-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .m1::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .m2::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .m3::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .m4::before { background: linear-gradient(90deg, var(--gold), transparent); }
+
+  .metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    line-height: 1;
+  }
+  .m1 .metric-val { color: var(--accent); }
+  .m2 .metric-val { color: var(--accent2); }
+  .m3 .metric-val { color: var(--accent3); }
+  .m4 .metric-val { color: var(--gold); }
+
+  .metric-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* ── DOMAINS ── */
+  .domain-list { display: flex; flex-direction: column; gap: 10px; }
+  .domain-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .domain-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .domain-text .dt { font-size: 12px; font-weight: 600; color: var(--text); }
+  .domain-text .ds { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* ── CERTS ── */
+  .cert-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-row:last-child { border-bottom: none; }
+  .cert-icon {
+    font-size: 20px;
+    width: 36px; height: 36px;
+    background: var(--surface);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cert-name { font-size: 12px; font-weight: 500; color: var(--text); }
+  .cert-org  { font-size: 10px; color: var(--muted); margin-top: 2px; font-family: 'Space Mono', monospace; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  /* ── GLOW ACCENTS ── */
+  .glow-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 20px 0;
+    opacity: 0.4;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <div class="grid-lines"></div>
+  <div>
+    <div class="hero-name">VIJAY RAGHAVAN</div>
+    <div class="hero-title">Strategic Software Engineering Leader · Cloud Data Architect · AI-Enabled Analytics</div>
+    <div class="hero-sub">B.E. · NITK (KREC) Surathkal &nbsp;|&nbsp; New Jersey, USA</div>
+    <div class="hero-badges">
+      <span class="badge badge-blue">Cloud Practitioner</span>
+      <span class="badge badge-purple">PMP Certified</span>
+      <span class="badge badge-green">AI Data Engineer</span>
+      <span class="badge badge-gold">Cloud Data Architect</span>
+    </div>
+    <div class="contact-row">
+      <div class="contact-item"><span>✉</span> kvijayr777@gmail.com</div>
+      <div class="contact-item"><span>☎</span> 732-372-5349</div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box"><div class="num">20<span style="font-size:28px;color:#6b82a0">+</span></div><div class="label">Years Experience</div></div>
+    <div class="stat-box"><div class="num" style="color:var(--accent3)">9</div><div class="label">Employers</div></div>
+    <div class="stat-box"><div class="num" style="color:var(--gold)">4</div><div class="label">Certifications</div></div>
+  </div>
+</div>
+
+<!-- ════ IMPACT METRICS ════ -->
+<div class="card full-width" style="margin-bottom:20px;">
+  <div class="card-title"><span class="dot" style="background:var(--gold)"></span>Career Impact At A Glance</div>
+  <div class="metrics-grid">
+    <div class="metric-box m1">
+      <div class="metric-val">20+</div>
+      <div class="metric-label">Years in Data &amp; BI Engineering</div>
+    </div>
+    <div class="metric-box m2">
+      <div class="metric-val">5+</div>
+      <div class="metric-label">Enterprise Cloud Migrations Led</div>
+    </div>
+    <div class="metric-box m3">
+      <div class="metric-val">10+</div>
+      <div class="metric-label">Industries Served</div>
+    </div>
+    <div class="metric-box m4">
+      <div class="metric-val">12+</div>
+      <div class="metric-label">Team Members Managed (Peak)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MAIN GRID ════ -->
+<div class="main-grid">
+
+  <!-- Career Timeline -->
+  <div class="card two-thirds">
+    <div class="card-title"><span class="dot"></span>Career Timeline</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-company">Eisner Amper, LLC — NJ</div>
+        <div class="tl-role">Director, Enterprise Transformation &amp; Information</div>
+        <div class="tl-period">Nov 2022 – Feb 2026</div>
+        <div class="tl-years">3+ yrs</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-company">John Wiley &amp; Sons — NJ</div>
+        <div class="tl-role">Product MDM Manager</div>
+        <div class="tl-period">Oct 2016 – Oct 2022</div>
+        <div class="tl-years">6 yrs</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-company">NTT Data / Juniper / Honeywell / Pearson</div>
+        <div class="tl-role">Technical Consultant → BI Technical Lead</div>
+        <div class="tl-period">Oct 2006 – Oct 2016</div>
+        <div class="tl-years">10 yrs</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-company">Infineon Technologies — Bangalore</div>
+        <div class="tl-role">Technical Consultant (SAP BW / Finance / HR)</div>
+        <div class="tl-period">Oct 2002 – Oct 2006</div>
+        <div class="tl-years">4 yrs</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-company">CDS International India Pvt. Ltd.</div>
+        <div class="tl-role">Java Developer / Systems Engineer</div>
+        <div class="tl-period">Apr 2000 – Sep 2002</div>
+        <div class="tl-years">2 yrs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certifications & Education -->
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--gold)"></span>Credentials</div>
+    <div>
+      <div class="cert-row">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <div class="cert-name">Bachelor of Engineering</div>
+          <div class="cert-org">NITK (KREC) · Surathkal</div>
+        </div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-icon">☁️</div>
+        <div>
+          <div class="cert-name">Certified Cloud Practitioner</div>
+          <div class="cert-org">AWS / Cloud Platform</div>
+        </div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-icon">📋</div>
+        <div>
+          <div class="cert-name">Project Management Professional</div>
+          <div class="cert-org">PMI · PMP</div>
+        </div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-icon">🤖</div>
+        <div>
+          <div class="cert-name">AI Data Engineer</div>
+          <div class="cert-org">Platform / Vendor Cert.</div>
+        </div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-icon">🏗️</div>
+        <div>
+          <div class="cert-name">Cloud Data Architect</div>
+          <div class="cert-org">Platform / Vendor Cert.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Skills Bars -->
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--accent2)"></span>Core Competencies</div>
+    <div class="skill-list">
+      <div class="skill-row">
+        <div class="skill-label"><span class="skill-name">Data Architecture &amp; Platform Eng.</span><span class="skill-pct">98%</span></div>
+        <div class="bar-track"><div class="bar-fill b1" style="width:98%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span class="skill-name">SAP BW / S/4HANA / Analytics</span><span class="skill-pct">96%</span></div>
+        <div class="bar-track"><div class="bar-fill b2" style="width:96%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span class="skill-name">Microsoft Fabric / Power BI</span><span class="skill-pct">92%</span></div>
+        <div class="bar-track"><div class="bar-fill b3" style="width:92%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span class="skill-name">Cloud Data Migration</span><span class="skill-pct">90%</span></div>
+        <div class="bar-track"><div class="bar-fill b4" style="width:90%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span class="skill-name">Python / SQL / ETL Pipelines</span><span class="skill-pct">88%</span></div>
+        <div class="bar-track"><div class="bar-fill b5" style="width:88%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span class="skill-name">AI-Enabled Analytics &amp; Automation</span><span class="skill-pct">85%</span></div>
+        <div class="bar-track"><div class="bar-fill b1" style="width:85%"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label"><span class="skill-name">Agile / Scrum / Team Leadership</span><span class="skill-pct">93%</span></div>
+        <div class="bar-track"><div class="bar-fill b2" style="width:93%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Domain Expertise -->
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--accent3)"></span>Domain Expertise</div>
+    <div class="domain-list">
+      <div class="domain-item">
+        <div class="domain-icon" style="background:rgba(0,198,255,0.1)">🏦</div>
+        <div class="domain-text">
+          <div class="dt">Finance &amp; Compliance Analytics</div>
+          <div class="ds">CFO dashboards · monthly close · audit-ready reporting</div>
+        </div>
+      </div>
+      <div class="domain-item">
+        <div class="domain-icon" style="background:rgba(123,97,255,0.1)">🧩</div>
+        <div class="domain-text">
+          <div class="dt">Enterprise Data Migration</div>
+          <div class="ds">Zero-disruption cutover · reconciliation · automation</div>
+        </div>
+      </div>
+      <div class="domain-item">
+        <div class="domain-icon" style="background:rgba(0,229,160,0.1)">🗄️</div>
+        <div class="domain-text">
+          <div class="dt">Master Data Management</div>
+          <div class="ds">Product MDM · governance · canonical data models</div>
+        </div>
+      </div>
+      <div class="domain-item">
+        <div class="domain-icon" style="background:rgba(240,180,41,0.1)">📡</div>
+        <div class="domain-text">
+          <div class="dt">Real-time &amp; Operational BI</div>
+          <div class="ds">SAC · Power BI · Tableau · SAP Design Studio</div>
+        </div>
+      </div>
+      <div class="domain-item">
+        <div class="domain-icon" style="background:rgba(255,95,126,0.1)">🤖</div>
+        <div class="domain-text">
+          <div class="dt">AI Agents &amp; ML-Ready Pipelines</div>
+          <div class="ds">Fabric data agents · forecasting · intelligent automation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tech Stack -->
+  <div class="card full-width">
+    <div class="card-title"><span class="dot" style="background:var(--accent3)"></span>Technology Landscape</div>
+    <div class="tech-cloud">
+      <span class="tech-pill hot">Microsoft Fabric</span>
+      <span class="tech-pill hot">SAP S/4HANA</span>
+      <span class="tech-pill hot">Power BI</span>
+      <span class="tech-pill hot">SAP HANA</span>
+      <span class="tech-pill hot">Python</span>
+      <span class="tech-pill warm">SAP Analytics Cloud</span>
+      <span class="tech-pill warm">Snowflake</span>
+      <span class="tech-pill warm">SAP BW</span>
+      <span class="tech-pill warm">Informatica</span>
+      <span class="tech-pill warm">Tableau</span>
+      <span class="tech-pill warm">SAP Datasphere</span>
+      <span class="tech-pill">SQL</span>
+      <span class="tech-pill">Netezza</span>
+      <span class="tech-pill">Oracle</span>
+      <span class="tech-pill">PostgreSQL</span>
+      <span class="tech-pill">Microsoft SQL Server</span>
+      <span class="tech-pill">SAP Data Services</span>
+      <span class="tech-pill">Java</span>
+      <span class="tech-pill">JavaScript</span>
+      <span class="tech-pill">Shell Scripting</span>
+      <span class="tech-pill">SAP ECC 6.0</span>
+      <span class="tech-pill">Qlik</span>
+      <span class="tech-pill fresh">AI Data Agents</span>
+      <span class="tech-pill fresh">Medallion Architecture</span>
+      <span class="tech-pill fresh">CI/CD</span>
+      <span class="tech-pill fresh">Agile / Scrum</span>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">VIJAY RAGHAVAN &nbsp;·&nbsp; kvijayr777@gmail.com &nbsp;·&nbsp; 732-372-5349 &nbsp;·&nbsp; NEW JERSEY, USA</div>
+
+</body>
+</html>
